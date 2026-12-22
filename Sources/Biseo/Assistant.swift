@@ -138,6 +138,8 @@ final class Assistant: ObservableObject {
         working = false
         progress = ""
         show()
+        // 일하는 동안 입력칸이 사라져서 커서도 사라진다. 사용자가 패널에 있으면 되돌린다 (다른 앱에 있으면 뺏지 않는다).
+        if NSApp.isActive { focusToken += 1 }
     }
 
     private func startTyping() {
