@@ -88,7 +88,7 @@ struct PanelView: View {
                     if model.visible {
                         content(maxHeight: geo.size.height)
                             .padding(.leading, 28).padding(.trailing, 28)
-                            .padding(.top, 12).padding(.bottom, 16)
+                            .padding(.bottom, 16)
                             .transition(.asymmetric(
                                 insertion: .opacity.animation(.easeOut(duration: 0.18).delay(0.12)),
                                 removal: .opacity.animation(.easeIn(duration: 0.08))))
@@ -116,21 +116,15 @@ struct PanelView: View {
 
     private func content(maxHeight: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 10) {
+            notchRow
+
+            // 여기부터 노치 아래. 긴 글도 노치에 가리지 않는다.
             if model.listening {
-                HStack(spacing: 10) {
-                    Waveform(level: model.level)
-                    Text(model.heard.isEmpty ? "듣는 중…" : model.heard)
-                        .lineLimit(2)
-                        .foregroundStyle(.white)
-                }
+                Text(model.heard.isEmpty ? "듣는 중…" : model.heard)
+                    .lineLimit(2)
+                    .foregroundStyle(.white)
             } else if model.working {
-                HStack(spacing: 8) {
-                    ProgressView().controlSize(.small)
-                    Text(model.progress).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
-                    Spacer()
-                    Button { model.stopWork() } label: { Image(systemName: "stop.circle.fill").font(.title3) }
-                        .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help("멈추기")
-                }
+                Text(model.progress).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
             }
 
             if !model.question.isEmpty && !model.listening {
@@ -149,7 +143,8 @@ struct PanelView: View {
             }
 
             if !model.listening && !model.working {
-                TextField(model.question.isEmpty ? "무엇이든 물어보세요" : "이어서 물어보기", text: $model.draft)
+                TextField(model.question.isEmpty ? "무엇이든 물어보세요" : "이어서 물어보기", text: $model.draft, axis: .vertical)
+                    .lineLimit(1...4)
                     .textFieldStyle(.plain)
                     .font(.body)
                     .foregroundStyle(.white)
@@ -162,6 +157,26 @@ struct PanelView: View {
         .font(.body)
     }
 
+    /// 노치와 같은 높이의 맨 윗줄. 노치 왼쪽에 상태(파형·돌아가는 표시), 오른쪽에 정지 버튼만 둔다.
+    private var notchRow: some View {
+        HStack(spacing: 0) {
+            Group {
+                if model.listening { Waveform(level: model.level) }
+                else if model.working { ProgressView().controlSize(.small) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Color.clear.frame(width: layout.notch.width) // 노치 자리 (패널 가운데)
+            Group {
+                if model.working {
+                    Button { model.stopWork() } label: { Image(systemName: "stop.circle.fill").font(.title3) }
+                        .buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help("멈추기")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+        .frame(height: max(layout.notch.height, 24)) // 노치 없는 화면에서도 줄은 남긴다
+    }
+
     private func answerView(maxHeight: CGFloat) -> some View {
         let text = Text(markdown(model.answer))
             .foregroundStyle(.white)
@@ -171,7 +186,7 @@ struct PanelView: View {
         // 짧은 답은 글 높이만큼만, 긴 답은 최대 높이에서 스크롤. (ViewThatFits는 남는 높이를 다 차지해서 안 쓴다)
         return ScrollView { text }
             .scrollBounceBehavior(.basedOnSize)
-            .frame(maxHeight: max(120, maxHeight - 170))
+            .frame(maxHeight: max(120, maxHeight - 210))
             .fixedSize(horizontal: false, vertical: true)
     }
 
