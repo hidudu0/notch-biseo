@@ -16,13 +16,13 @@
   <img src="docs/images/demo-summary.png" alt="공모전 공고 화면 위에 비서가 요약을 보여주는 모습">
 </p>
 
-이어서 "주최 측에 내년에도 이 공모전 하는지 물어보는 메일 초안 써줘"라고 했다. 비서는 포스터에서 문의 메일 주소를 찾아 받는 사람, 제목, 본문을 채운 Outlook 작성 창을 연다. 보내기는 사람이 누른다.
+이어서 "주최 측에 내년에도 이 공모전 하는지 물어보는 메일 초안 써줘"라고 했다. 비서는 포스터에서 문의 메일 주소를 찾아 받는 사람, 제목, 본문을 채운 Outlook 앱 작성 창을 연다. 보내기는 사람이 누른다.
 
 <p align="center">
   <img src="docs/images/demo-mail.png" alt="비서가 쓴 문의 메일 초안">
 </p>
 
-<sub>두 장 모두 실제 화면이다. 사진 속 이름과 학교는 가렸다. 이때 브라우저에 Outlook 로그인이 안 돼 있어서 뒤의 작성 창은 열리지 않았다.</sub>
+<sub>두 장 모두 실제 화면이다. 사진 속 이름, 학교, 메일 주소는 가렸다.</sub>
 
 ## 왜 만들었나
 
@@ -35,7 +35,7 @@ Instagram 릴스에서 VoiceOS 홍보 영상을 봤다. 단축키를 누르고 �
 ## 할 수 있는 일
 
 - **화면 보고 답하기**: 패널을 열 때 마우스가 있는 화면을 찍어서 질문과 같이 보낸다. "이거", "여기"가 지금 화면을 가리킨다.
-- **메일 초안 쓰기**: Outlook 웹 작성 창을 채워서 연다. 보내기는 사람이 누른다.
+- **메일 초안 쓰기**: Outlook 앱 작성 창을 채워서 연다. 보내기는 사람이 누른다.
 - **브라우저 작업**: 사이트를 열고 누르고 입력한다. 로그인이 필요하면 로그인 화면을 띄우고 "됐어"를 기다린다.
 - **이어 묻기**: 패널이 열려 있는 동안은 같은 대화로 이어진다.
 
@@ -134,7 +134,7 @@ BISEO_LIVE=1 swift test --filter LiveTests
 - `Sources/BiseoCore/AgentArgs.swift`: 시스템 지시(Outlook 기본, 지원 모음 규칙), 잠금 목록의 MCP 도구 이름, 모델 `claude-opus-5-6`
 - `Sources/BiseoCore/AgentRunner.swift`: 작업 폴더 `~/Desktop`, claude 경로
 - `Resources/Info.plist`: 번들 ID
-- 브라우저 작업과 Outlook 답장은 Aside 브라우저(`aside` CLI)를 쓴다고 가정한다
+- 브라우저 작업은 Aside 브라우저(`aside` CLI), 메일은 Microsoft Outlook 앱을 쓴다고 가정한다
 
 ## 라이선스
 

@@ -108,8 +108,8 @@ VoiceOS를 쓰지 않고 직접 만드는 이유:
 - 첨부된 화면 캡처가 "지금 사용자가 보는 화면"이다. "이거", "여기" 같은 말은 이 화면을 가리킨다.
 - **메일 (Outlook 기본)**: 발송하지 않는다.
   - 메일 찾기·읽기: Microsoft 365 연결 도구(`outlook_email_search` 등, 읽기 전용).
-  - 새 메일: Outlook 웹 작성 창 주소(`https://outlook.office.com/mail/deeplink/compose?to=…&subject=…&body=…`)를 브라우저에 연다.
-  - 답장: Aside로 Outlook 웹(`outlook.office.com`)에서 해당 메일을 열고 '회신'을 눌러 초안을 채운다. 스레드·참조(CC)·인용문이 유지된다.
+  - 새 메일: Outlook 앱 작성 창을 `mailto:` 주소로 연다 (`open -a "Microsoft Outlook" "mailto:…?subject=…&body=…"`). (2026-12-22 웹에서 앱으로 변경)
+  - 답장: Outlook 앱에서 해당 메일을 열고 '회신'을 눌러 초안을 채운다. 스레드·참조(CC)·인용문이 유지된다.
   - 끝나면 "보내기는 직접 눌러주세요"라고 답한다.
   - 나중에 연결 도구에 쓰기 권한(Mail.ReadWrite)이 생기면 `outlook_create_draft` / `outlook_create_reply_draft`로 바꿀 수 있다.
 - **지원 모음**: 사용자가 지원했다고 하면 CLAUDE.md의 지원 모음 규칙대로 반영·배포한다 (기존 규칙 그대로).
