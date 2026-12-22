@@ -168,11 +168,11 @@ struct PanelView: View {
             .textSelection(.enabled)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
-        return ViewThatFits(in: .vertical) {
-            text
-            ScrollView { text }
-        }
-        .frame(maxHeight: max(120, maxHeight - 170))
+        // 짧은 답은 글 높이만큼만, 긴 답은 최대 높이에서 스크롤. (ViewThatFits는 남는 높이를 다 차지해서 안 쓴다)
+        return ScrollView { text }
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(maxHeight: max(120, maxHeight - 170))
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func markdown(_ s: String) -> AttributedString {
